@@ -19,14 +19,14 @@ A front-end prototype of a unified SOAR (Security Orchestration, Automation and 
 
 GitHub Pages publishes the **`demo` branch** as the public showcase. Demo mode switches on only on that Pages site; every other deployment, including any customer install, has it off.
 
-The demo account is a **sandbox**. All data is fake, and a red **DEMO MODE** watermark is shown. As Administrator it manages a separate list of fake users and can never see or change real accounts; the database enforces this, not the UI. Sessions end after 30 minutes, and each demo sign-in resets the sandbox. The account is shared, so other visitors may be using it at the same time.
+The demo account is a **sandbox**. All data is fake, and a red **DEMO MODE** watermark is shown. As Administrator it manages a separate list of fake users and can never see or change real accounts; the database enforces this, not the UI. Sessions end after 1 hour, and each demo sign-in resets the sandbox. The account is shared, so other visitors may be using it at the same time.
 
 ## Features
 
 - **Sign-in with mandatory MFA:** email and password, then an authenticator app (TOTP). First sign-in forces MFA setup and replacing the temporary password.
 - **Users & Roles (admins):** create users with one-time temporary passwords, change roles (SOC Analyst, Team Leader, Administrator), reset password or MFA, disable accounts. Every change is written to an append-only audit log.
 - **Role-based access** enforced in the database (row-level security), not just hidden in the UI.
-- **Public demo mode:** shared sandboxed demo login with a live MFA code page, role switcher, 30-minute sessions and a DEMO MODE watermark.
+- **Public demo mode:** shared sandboxed demo login with a live MFA code page, role switcher, 1-hour sessions and a DEMO MODE watermark.
 
 - **Dashboard:** KPI cards, integration health and the active alerts table with filters, search and quick actions
 - **Alerts / My Alerts:** filterable by source, severity, status and analyst

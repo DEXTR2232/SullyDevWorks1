@@ -39,7 +39,7 @@ const DEMO_MODE = (function(){
 })();
 
 /* Demo account (sandboxed in the database: it never sees or changes real
-   users, even when switched to Admin). Demo presentations last 30 minutes. */
+   users, even when switched to Admin). Demo presentations last 1 hour. */
 const DEMO_EMAIL = 'demo@example.com';
 const DEMO_OTP_URL = SUPABASE_URL + '/functions/v1/demo-otp';
-const DEMO_SESSION_MINUTES = 30;
+const DEMO_SESSION_MINUTES = 60;
