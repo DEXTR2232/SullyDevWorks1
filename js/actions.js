@@ -50,13 +50,6 @@ function attachViewHandlers(){
     el.addEventListener('click', ()=> detailAction(el.getAttribute('data-act')) );
   });
 
-  root.querySelectorAll('[data-toggle-pb]').forEach(el=>{
-    el.addEventListener('click', ()=>{
-      const idx = +el.getAttribute('data-toggle-pb');
-      PLAYBOOKS[idx].enabled = !PLAYBOOKS[idx].enabled;
-      renderView();
-    });
-  });
 }
 
 function quickAction(action, id){

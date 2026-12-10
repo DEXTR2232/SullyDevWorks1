@@ -29,7 +29,7 @@ function authScreen(title, sub, body){
   document.getElementById('app').innerHTML = `
   <div class="auth-wrap">
     <div class="auth-card">
-      <div class="auth-brand"><div class="brand-mark">${ICON.shield}</div><div><div class="name">Unified SOAR</div><div class="sub">Security Operations Center</div></div></div>
+      <div class="auth-brand"><div class="brand-mark">${ICON.rasd}</div><div><div class="name">Rasd</div><div class="sub">Security Operations Center</div></div></div>
       <h1 class="auth-title">${title}</h1>
       ${sub?`<p class="auth-sub">${sub}</p>`:''}
       <div class="auth-msg" id="auth-msg" role="alert"></div>
@@ -156,7 +156,7 @@ async function showMfaEnroll(){
   for(const x of (f && f.all) || []){
     if(x.factor_type==='totp' && x.status!=='verified') await SB.auth.mfa.unenroll({factorId:x.id});
   }
-  const {data, error} = await SB.auth.mfa.enroll({factorType:'totp', friendlyName:'Unified SOAR '+new Date().toISOString().slice(0,16)});
+  const {data, error} = await SB.auth.mfa.enroll({factorType:'totp', friendlyName:'Rasd '+new Date().toISOString().slice(0,16)});
   if(error) return showLogin('Could not start MFA setup: '+error.message);
 
   authScreen('Set up two-factor authentication', 'MFA is required for every account. Scan this code with Microsoft Authenticator, Google Authenticator or any TOTP app.', `

@@ -291,7 +291,7 @@ function reportToSheets(r){
 }
 function exportReport(key, format, opts){
   const r = key === 'custom' ? buildCustomReport(opts) : REPORT_BUILDERS[key]();
-  let base = 'unified-soar_' + safeFileName(r.title.replace(/ — custom period/,''));
+  let base = 'rasd_' + safeFileName(r.title.replace(/ — custom period/,''));
   if(key === 'custom') base += '_' + fmtDateTime(new Date(opts.from)).slice(0,10) + '_to_' + fmtDateTime(new Date(opts.to)).slice(0,10);
   const sheets = reportToSheets(r);
   if(format === 'xlsx') exportXLSX(base, sheets); else exportCSV(base, sheets);

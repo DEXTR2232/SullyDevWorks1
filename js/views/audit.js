@@ -49,7 +49,7 @@ async function loadDbAuditRows(){
   return {error:null, rows:(data||[]).map(e => ({
     time: new Date(e.created_at), category:'User & access', user: e.actor_email || 'system', role:'',
     action: AUDIT_ACTION_LABEL[e.action] || e.action, target: names[e.target_id] || e.target_id || '',
-    source:'Unified SOAR', oldVal: fmtAuditValue(e.old_value), newVal: fmtAuditValue(e.new_value), result:'Success', alertId:null
+    source:'Rasd', oldVal: fmtAuditValue(e.old_value), newVal: fmtAuditValue(e.new_value), result:'Success', alertId:null
   }))};
 }
 
@@ -109,7 +109,7 @@ function renderAuditBody(){
 function exportAudit(format){
   const rows = filteredAuditRows();
   const sheets = [tableSheet('Audit log', AUDIT_COLUMNS, rows.map(auditRowCells))];
-  const base = 'unified-soar_audit-log' + (AUDIT_FILTER.cat !== 'all' ? '_' + safeFileName(AUDIT_FILTER.cat) : '');
+  const base = 'rasd_audit-log' + (AUDIT_FILTER.cat !== 'all' ? '_' + safeFileName(AUDIT_FILTER.cat) : '');
   if(format === 'xlsx') exportXLSX(base, sheets); else exportCSV(base, sheets);
 }
 

@@ -6,9 +6,9 @@ function renderShell(){
   app.innerHTML = `
     <aside class="sidebar">
       <div class="brand">
-        <div class="brand-mark">${ICON.shield}</div>
+        <div class="brand-mark">${ICON.rasd}</div>
         <div class="brand-text">
-          <div class="name">Unified SOAR</div>
+          <div class="name">Rasd</div>
           <div class="sub">Centralized Security Operations &amp; Response Platform</div>
         </div>
       </div>
@@ -24,7 +24,7 @@ function renderShell(){
     </aside>
     <div class="main">
       <header class="topbar">
-        <div class="topbar-title">Security Operations Center<span class="dot">·</span><span class="sub">Unified SOAR Console</span></div>
+        <div class="topbar-title">Security Operations Center<span class="dot">·</span><span class="sub">Rasd Console</span></div>
         <div class="search-wrap">
           ${ICON.search}
           <input type="text" id="global-search" placeholder="Search Alert ID, Host, IP, User...">
@@ -101,7 +101,6 @@ function renderView(){
     case 'alert-detail': root.innerHTML = viewAlertDetail(); break;
     case 'cases': root.innerHTML = viewCases(); break;
     case 'integrations': root.innerHTML = viewIntegrations(); break;
-    case 'playbooks': root.innerHTML = viewPlaybooks(); break;
     case 'intel': root.innerHTML = viewIntel(); break;
     case 'team': root.innerHTML = viewTeam(); break;
     case 'reports': root.innerHTML = viewReports(); break;

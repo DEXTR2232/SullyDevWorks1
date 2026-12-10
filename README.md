@@ -1,8 +1,8 @@
-# Unified SOAR
+# Rasd (رصد)
 
-A front-end prototype of a unified SOAR (Security Orchestration, Automation and Response) console. It pulls alerts from several security tools into one place for triage, investigation and team tracking.
+Rasd (formerly Unified SOAR) is a security operations console for alert tracking and response. It pulls alerts from several security tools into one place for triage, investigation, response and team tracking.
 
-> **Status: proof of concept.** Sign-in, MFA, users and roles are real, backed by Supabase. Alerts, cases, playbooks and charts are still mock data in the browser; moving them to the database is next.
+> **Status: proof of concept.** Sign-in, MFA, users and roles are real, backed by Supabase. Alerts, cases and charts are still mock data in the browser; moving them to the database is next.
 
 ## Try the demo
 
@@ -34,7 +34,7 @@ The demo account is a **sandbox**. All data is fake, and a red **DEMO MODE** wat
 - **Team Activity:** analyst workload, Chart.js metrics (MTTA/MTTI/MTTR, alerts by source, false-positive rate) and an activity feed
 - **Reports:** 24-hour summary, weekly, monthly executive, integration health and analyst performance, plus a custom date range. Each has a mini view and CSV / Excel export (Excel has one sheet per section), and covers escalations and alerts converted to incidents. Every role can download reports; analysts only see their own performance figures. Uses a 30-day sample history until alerts live in the database.
 - **Audit Logs:** alert actions plus real user & access changes from the database, with search, category filter and CSV / Excel export of the filtered rows
-- **Integrations, Playbooks, Threat Intel, Cases and Settings** (role matrix)
+- **Integrations, Threat Intel, Cases and Settings** (role matrix)
 
 ## Running it
 
@@ -55,7 +55,7 @@ css/
   base.css              Reset and global element styles
   layout.css            Sidebar, top bar, main area
   components.css        Cards, KPIs, badges, filter bar, tables, buttons
-  views.css             Alert detail, team, playbooks, settings, responsive rules
+  views.css             Alert detail, team, settings, responsive rules
 supabase/
   migrations/           SQL to run in the Supabase SQL Editor, in order (001, 002, ...)
   functions/admin-users Edge Function for privileged user management

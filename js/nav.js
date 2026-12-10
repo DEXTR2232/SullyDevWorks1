@@ -10,7 +10,6 @@ const NAV_GROUPS = [
   ]},
   {label:'Operations', items:[
     {id:'integrations', label:'Integrations', icon:'integrations'},
-    {id:'playbooks', label:'Playbooks', icon:'playbooks'},
     {id:'intel', label:'Threat Intelligence', icon:'intel'},
   ]},
   {label:'Insights', items:[
