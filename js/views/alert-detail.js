@@ -70,13 +70,10 @@ function tabOverview(a){
         <div class="info-item"><div class="i-label">Source Product</div><div class="i-val">${fmtSrcShort(a.source)}</div></div>
         <div class="info-item"><div class="i-label">Source Alert ID</div><div class="i-val mono">${a.sourceAlertId}</div></div>
         <div class="info-item"><div class="i-label">Detection Time</div><div class="i-val">Today, ${a.timeline[0]?a.timeline[0].time:'--:--'}</div></div>
-        <div class="info-item"><div class="i-label">Affected Host</div><div class="i-val mono">${a.host}</div></div>
         <div class="info-item"><div class="i-label">User</div><div class="i-val mono">${a.user}</div></div>
         <div class="info-item"><div class="i-label">Source IP</div><div class="i-val mono">${a.sourceIp}</div></div>
         <div class="info-item"><div class="i-label">Destination IP</div><div class="i-val mono">${a.destIp}</div></div>
         <div class="info-item"><div class="i-label">Domain</div><div class="i-val mono">${a.domain}</div></div>
-        <div class="info-item"><div class="i-label">MITRE ATT&amp;CK Technique</div><div class="i-val"><span class="mitre-tag">${a.mitreTechnique}</span> ${a.mitreDesc}</div></div>
-        <div class="info-item"><div class="i-label">MITRE Tactic</div><div class="i-val">${a.mitreTacTag}</div></div>
         <div class="info-item"><div class="i-label">Severity</div><div class="i-val"><span class="sev ${a.severity}">${a.severity}</span></div></div>
         <div class="info-item"><div class="i-label">Confidence</div><div class="i-val">${a.confidence}</div></div>
       </div>
@@ -180,9 +177,8 @@ function tabRelated(a){
         <span class="sev ${r.severity}">${r.severity}</span>
         <span class="alert-id">${r.id}</span>
         <span style="flex:1;font-size:12.5px;">${r.name}</span>
-        <span class="entity">${r.host}</span>
         <span class="status-pill ${r.status}">${r.status}</span>
-      </div>`).join('') : `<div class="empty-tab">${ICON.link}<div>No related alerts found for this host, user, or destination.</div></div>`}
+      </div>`).join('') : `<div class="empty-tab">${ICON.link}<div>No related alerts found.</div></div>`}
   </div>`;
 }
 

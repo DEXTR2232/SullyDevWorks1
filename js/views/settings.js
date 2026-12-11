@@ -42,10 +42,10 @@ function viewSettings(){
     <div class="card">
       <div style="font-size:12.5px;font-weight:600;margin-bottom:12px;">Severity Rules</div>
       <div class="stub-list">
-        <div class="row"><span class="mitre-tag">T1486</span><span style="flex:1;font-size:12px;">Data Encrypted for Impact</span><span class="sev Critical">Critical</span></div>
-        <div class="row"><span class="mitre-tag">T1071</span><span style="flex:1;font-size:12px;">Command and Control (App Layer)</span><span class="sev Critical">Critical</span></div>
-        <div class="row"><span class="mitre-tag">T1110</span><span style="flex:1;font-size:12px;">Brute Force</span><span class="sev Medium">Medium</span></div>
-        <div class="row"><span class="mitre-tag">T1046</span><span style="flex:1;font-size:12px;">Network Service Discovery</span><span class="sev Low">Low</span></div>
+        <div class="row"><span style="flex:1;font-size:12px;">Ransomware or data encryption</span><span class="sev Critical">Critical</span></div>
+        <div class="row"><span style="flex:1;font-size:12px;">Command-and-control traffic</span><span class="sev Critical">Critical</span></div>
+        <div class="row"><span style="flex:1;font-size:12px;">Repeated failed sign-ins</span><span class="sev Medium">Medium</span></div>
+        <div class="row"><span style="flex:1;font-size:12px;">Port or network scan</span><span class="sev Low">Low</span></div>
       </div>
     </div>
   </div>`;

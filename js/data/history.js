@@ -15,15 +15,15 @@ const HISTORY_ALERTS = (function(){
   const between = (a,b)=> a + rnd()*(b-a);
 
   const CATALOG = {
-    vectra: [['C2 Beacon Detected','Command and Control','T1071.001'],['Hidden HTTPS Tunnel','Command and Control','T1572'],['Port Scan Detected','Discovery','T1046'],
-             ['SMB Brute Force','Credential Access','T1110'],['Suspicious Remote Execution','Lateral Movement','T1021.002'],['Data Smuggler','Exfiltration','T1048'],
-             ['Kerberos Password Spray','Credential Access','T1110.003'],['LDAP Reconnaissance','Discovery','T1087.002']],
-    trend:  [['Suspicious PowerShell Execution','Execution','T1059.001'],['Malware Detected','Execution','T1204.002'],['Ransomware Behavior Detected','Impact','T1486'],
-             ['Credential Dumping Attempt','Credential Access','T1003'],['Phishing Link Clicked','Initial Access','T1566.002'],['Privilege Escalation Attempt','Privilege Escalation','T1068'],
-             ['Suspicious Scheduled Task','Persistence','T1053.005']],
-    logrhythm: [['Multiple Failed Logons','Credential Access','T1110'],['Anomalous Login Location','Defense Evasion','T1078'],['New Admin Account Created','Persistence','T1136'],
-             ['Audit Log Cleared','Defense Evasion','T1070.001'],['Firewall Policy Change','Defense Evasion','T1562.004'],['Outbound Traffic to Rare Country','Command and Control','T1071'],
-             ['Service Account Interactive Logon','Initial Access','T1078.002']]
+    vectra: ['C2 Beacon Detected','Hidden HTTPS Tunnel','Port Scan Detected',
+             'SMB Brute Force','Suspicious Remote Execution','Data Smuggler',
+             'Kerberos Password Spray','LDAP Reconnaissance'],
+    trend:  ['Suspicious PowerShell Execution','Malware Detected','Ransomware Behavior Detected',
+             'Credential Dumping Attempt','Phishing Link Clicked','Privilege Escalation Attempt',
+             'Suspicious Scheduled Task'],
+    logrhythm: ['Multiple Failed Logons','Anomalous Login Location','New Admin Account Created',
+             'Audit Log Cleared','Firewall Policy Change','Outbound Traffic to Rare Country',
+             'Service Account Interactive Logon']
   };
   const ACK = {Critical:[2,10], High:[3,22], Medium:[6,45], Low:[12,120], Informational:[20,240]};
   const now = Date.now(), DAY = 86400000;
@@ -39,7 +39,7 @@ const HISTORY_ALERTS = (function(){
       if(created.getTime() > now - 80*60000) continue;              // the live alert list covers the last ~80 min
       if(created.getTime() < now - HISTORY_DAYS*DAY) continue;
       const source = pick([['logrhythm',40],['trend',32],['vectra',28]]);
-      const [name, tactic, technique] = CATALOG[source][Math.floor(rnd()*CATALOG[source].length)];
+      const name = CATALOG[source][Math.floor(rnd()*CATALOG[source].length)];
       const severity = pick([['Critical',7],['High',20],['Medium',38],['Low',25],['Informational',10]]);
       const owner = pick([['omar',38],['rami',33],['yusuf',29]]);
       const ageH = (now - created.getTime())/3600000;
@@ -61,7 +61,7 @@ const HISTORY_ALERTS = (function(){
         if(status === 'Closed') disposition = 'True Positive';
       }
       out.push({id:'SOC-' + String(n++).padStart(5,'0'), name, source, severity, owner, status, createdAt:created,
-                ackMins, resolveMins, disposition, tactic, technique, escalated, escalatedMins, incident, incidentMins, sample:true});
+                ackMins, resolveMins, disposition, escalated, escalatedMins, incident, incidentMins, sample:true});
     }
   }
   // Incident IDs in time order (INC-0001 …). Live alerts use the case they belong to.

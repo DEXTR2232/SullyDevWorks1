@@ -15,7 +15,7 @@ function viewCases(){
           <span style="margin-left:auto;font-size:11px;color:var(--text-muted);">Opened ${c.opened}</span>
         </div>
         <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-          ${c.alerts.map(id=>`<span class="mitre-tag" style="cursor:pointer;" data-open-alert="${id}">${id}</span>`).join('')}
+          ${c.alerts.map(id=>`<span class="id-chip" style="cursor:pointer;" data-open-alert="${id}">${id}</span>`).join('')}
         </div>
         <div style="display:flex;align-items:center;gap:8px;margin-top:10px;border-top:1px solid var(--border);padding-top:10px;">
           ${avatar(c.owner,22)}<span style="font-size:11.5px;color:var(--text-secondary);">${esc(c.owner.name)}</span>

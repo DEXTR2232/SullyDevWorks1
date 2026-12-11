@@ -27,7 +27,7 @@ function renderShell(){
         <div class="topbar-title">Security Operations Center<span class="dot">·</span><span class="sub">Rasd Console</span></div>
         <div class="search-wrap">
           ${ICON.search}
-          <input type="text" id="global-search" placeholder="Search Alert ID, Host, IP, User...">
+          <input type="text" id="global-search" placeholder="Search alerts by ID or name…">
         </div>
         <div class="topbar-right">
           ${CURRENT_USER.isDemo ? `<label class="demo-switch" title="Demo only: switch role to see what each one can do">View as

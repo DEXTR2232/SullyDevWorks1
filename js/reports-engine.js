@@ -24,7 +24,6 @@ function reportAlerts(){
       id:a.id, name:a.name, source:a.source, severity:a.severity,
       owner:a.owner, status:a.status, createdAt:new Date(now - a.created*60000),
       ackMins:null, resolveMins:null, disposition:null,
-      tactic:a.mitreTacTag, technique:a.mitreTechnique,
       escalated: a.status === 'Escalated' || (a.timeline||[]).some(t => /escalated/i.test(t.text)),
       escalatedMins:null, incident: kase ? kase.id : null, incidentMins:null, sample:false
     };
@@ -87,31 +86,21 @@ function severitySection(list){
       return [sev, s.total, s.escalated, s.incidents, s.closed, s.open, fmtMins(s.mtta), fmtMins(s.mttr)];
     })};
 }
-function tacticSection(list, limit){
-  return {name:'Top MITRE tactics', columns:['Tactic','Alerts','Share %'],
-    rows: countBy(list,'tactic').slice(0, limit||10).map(([t,c]) => [t, c, pct(c, list.length)])};
-}
-function techniqueSection(list, limit){
-  const m = new Map();
-  list.forEach(a=>{ const k = a.technique + '|' + a.tactic; m.set(k, (m.get(k)||0)+1); });
-  return {name:'Top techniques', columns:['Technique','Tactic','Alerts'],
-    rows: [...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0, limit||10).map(([k,c]) => { const [t,tac] = k.split('|'); return [t, tac, c]; })};
-}
 function escalationSection(list){
   return {name:'Escalations', columns:['Alert ID','Created','Alert','Severity','Source','Escalated by','Time to escalate (min)','Current status','Incident'],
     rows: list.filter(a => a.escalated).sort((a,b)=>b.createdAt-a.createdAt).map(a => [
       a.id, a.createdAt, a.name, a.severity, SRC_LABEL[a.source]||a.source, analystName(a.owner), a.escalatedMins, a.status, a.incident||''])};
 }
 function incidentSection(list){
-  return {name:'Incidents', columns:['Incident','Alert ID','Alert created','Alert','Severity','Source','Analyst','Time to incident (min)','Alert status','Tactic','Technique'],
+  return {name:'Incidents', columns:['Incident','Alert ID','Alert created','Alert','Severity','Source','Analyst','Time to incident (min)','Alert status'],
     rows: list.filter(a => a.incident).sort((a,b)=>b.createdAt-a.createdAt).map(a => [
-      a.incident, a.id, a.createdAt, a.name, a.severity, SRC_LABEL[a.source]||a.source, analystName(a.owner), a.incidentMins, a.status, a.tactic, a.technique])};
+      a.incident, a.id, a.createdAt, a.name, a.severity, SRC_LABEL[a.source]||a.source, analystName(a.owner), a.incidentMins, a.status])};
 }
 function alertListSection(list){
-  return {name:'Alerts', columns:['Alert ID','Created','Alert','Severity','Source','Owner','Status','Disposition','Escalated','Incident','Time to ack (min)','Time to escalate (min)','Time to resolve (min)','Tactic','Technique','Data'],
+  return {name:'Alerts', columns:['Alert ID','Created','Alert','Severity','Source','Owner','Status','Disposition','Escalated','Incident','Time to ack (min)','Time to escalate (min)','Time to resolve (min)','Data'],
     rows: list.slice().sort((a,b)=>b.createdAt-a.createdAt).map(a => [
       a.id, a.createdAt, a.name, a.severity, SRC_LABEL[a.source]||a.source, analystName(a.owner), a.status,
-      a.disposition||'', a.escalated ? 'Yes' : 'No', a.incident||'', a.ackMins, a.escalatedMins, a.resolveMins, a.tactic, a.technique, a.sample ? 'Sample' : 'Live'])};
+      a.disposition||'', a.escalated ? 'Yes' : 'No', a.incident||'', a.ackMins, a.escalatedMins, a.resolveMins, a.sample ? 'Sample' : 'Live'])};
 }
 /* Trend table over buckets [{label, from, to}] */
 function trendSection(name, firstCol, list, buckets){
@@ -147,7 +136,7 @@ function buildDailyReport(now){
   return {key:'daily', title:'24-Hour SOC Summary', desc:'Everything that happened in the last 24 hours: volume, severity, response times and the full alert list.',
     periodText: periodText(from, now), kpis: baseKpis(s), spark,
     preview: {columns:['Severity','Alerts','Escalated','Incidents','Closed','MTTA'], rows: sev.rows.map(r => [r[0],r[1],r[2],r[3],r[4],r[6]])},
-    sections:[sev, sourceSection(list), escalationSection(list), incidentSection(list), tacticSection(list), alertListSection(list)]};
+    sections:[sev, sourceSection(list), escalationSection(list), incidentSection(list), alertListSection(list)]};
 }
 
 /* ---------- 2. Last 7 days ---------- */
@@ -157,11 +146,11 @@ function buildWeeklyReport(now){
   const list = inPeriod(reportAlerts(), start, now), s = alertStats(list);
   const days = dayBuckets(start, now);
   const trend = trendSection('Daily trend', 'Date', list, days);
-  return {key:'weekly', title:'Weekly SOC Report', desc:'Seven-day trend by day and severity, escalations and incidents, response times, busiest sources and the techniques seen most.',
+  return {key:'weekly', title:'Weekly SOC Report', desc:'Seven-day trend by day and severity, escalations and incidents, response times and busiest sources.',
     periodText: periodText(start, now), kpis: baseKpis(s),
     spark: trend.rows.map((r,i) => ({label: days[i].label, value: r[1]})),
     preview: {columns:['Date','Alerts','Critical','Escalated','Incidents','Closed'], rows: trend.rows.map(r => [r[0],r[1],r[2],r[7],r[8],r[9]])},
-    sections:[trend, sourceSection(list), severitySection(list), escalationSection(list), incidentSection(list), techniqueSection(list), alertListSection(list)]};
+    sections:[trend, sourceSection(list), severitySection(list), escalationSection(list), incidentSection(list), alertListSection(list)]};
 }
 
 /* ---------- 3. Last 30 days ---------- */
@@ -178,12 +167,12 @@ function buildMonthlyReport(now){
   }
   const trend = trendSection('Weekly trend', 'Week starting', list, weeks);
   const days = dayBuckets(start, now);
-  return {key:'monthly', title:'Monthly Executive Report', desc:'Thirty-day posture for leadership: weekly trend, escalations, incidents, true/false positive rates, sources, tactics and team totals.',
+  return {key:'monthly', title:'Monthly Executive Report', desc:'Thirty-day posture for leadership: weekly trend, escalations, incidents, true/false positive rates, sources and team totals.',
     periodText: periodText(start, now),
     kpis: baseKpis(s).slice(0,6).concat([['Escalations → incidents %', s.escToInc + '%'], ['True positive %', s.tp + '%'], ['False positive %', s.fp + '%'], ['MTTA', fmtMins(s.mtta)], ['Avg time to escalate', fmtMins(s.mtte)]]),
     spark: days.map(d => ({label: d.short, value: list.filter(a => a.createdAt >= d.from && a.createdAt < d.to).length})),
     preview: {columns:['Week starting','Alerts','Critical','Escalated','Incidents','MTTR'], rows: trend.rows.map(r => [r[0],r[1],r[2],r[7],r[8],r[11]])},
-    sections:[trend, sourceSection(list), severitySection(list), escalationSection(list), incidentSection(list), tacticSection(list), analystSection(list).section, alertListSection(list)]};
+    sections:[trend, sourceSection(list), severitySection(list), escalationSection(list), incidentSection(list), analystSection(list).section, alertListSection(list)]};
 }
 
 /* ---------- 4. Integration health ---------- */
@@ -260,11 +249,11 @@ function buildCustomReport(opts){
     trend = trendSection('Weekly trend', 'Week starting', list, weeks);
   }
   return {key:'custom', custom:true, title:'SOC Activity Report — custom period',
-    desc:'Volume, severity, escalations, incidents, sources, techniques and the full alert list for the dates you picked.',
+    desc:'Volume, severity, escalations, incidents, sources and the full alert list for the dates you picked.',
     periodText: periodText(from, to), kpis: baseKpis(s),
     spark: trend.rows.map(r => ({label: String(r[0]), value: r[1]})),
     preview: {columns:[trend.columns[0],'Alerts','Critical','Escalated','Incidents','Closed'], rows: trend.rows.map(r => [r[0],r[1],r[2],r[7],r[8],r[9]])},
-    sections:[trend, severitySection(list), sourceSection(list), escalationSection(list), incidentSection(list), techniqueSection(list), analystSection(list).section, alertListSection(list)]};
+    sections:[trend, severitySection(list), sourceSection(list), escalationSection(list), incidentSection(list), analystSection(list).section, alertListSection(list)]};
 }
 /* Earliest alert date we hold, for the custom period picker. */
 function reportDataStart(){
